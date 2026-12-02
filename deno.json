@@ -1,0 +1,26 @@
+{
+  "tasks": {
+    "start": "deno run -A start.ts",
+    "fetch": "deno run -A fetch-input.ts",
+    "hook": "deno run --allow-read --allow-run --allow-write https://deno.land/x/deno_hooks@0.1.2/mod.ts"
+  },
+  "imports": {
+    "@js-joda/core": "npm:@js-joda/core@6.3.2",
+    "@js-joda/timezone": "npm:@js-joda/timezone@3.2.1",
+    "@js-joda/locale_en": "npm:@js-joda/locale_en@6.0.0",
+    "@std/collections": "jsr:@std/collections@1.4.0",
+    "@std/streams": "jsr:@std/streams@1.2.0",
+    "bcrypt": "https://unpkg.com/bcryptjs@3.0.3/index.js",
+    "crypto": "node:crypto",
+    "graphology": "npm:graphology@0.26.0",
+    "graphology-components": "npm:graphology-components@1.5.4",
+    "graphology-dag": "npm:graphology-dag@^0.4.1",
+    "graphology-operators": "npm:graphology-operators@^1.6.1",
+    "mnemonist": "npm:mnemonist@0.40.8",
+    "imagescript": "npm:imagescript@4.2.1",
+    "dejs": "https://deno.land/x/dejs@0.10.3/mod.ts"
+  },
+  "fmt": {
+    "singleQuote": true
+  }
+}
