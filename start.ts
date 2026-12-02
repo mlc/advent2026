@@ -1,12 +1,10 @@
-import '@js-joda/timezone';
-import { ZonedDateTime, ZoneId } from '@js-joda/core';
 import { renderFileToString } from 'dejs';
 
-const now = ZonedDateTime.now(ZoneId.of('America/New_York'));
-const date = Deno.args.length === 1 ? parseInt(Deno.args[0]) : now
-  .toLocalDate()
-  .plusDays(now.hour() >= 12 ? 1 : 0)
-  .dayOfMonth();
+const now = Temporal.Now.zonedDateTimeISO('America/New_York');
+
+const date = Deno.args.length === 1
+  ? parseInt(Deno.args[0])
+  : now.toPlainDate().add({ days: now.hour >= 12 ? 1 : 0 }).day;
 
 const filename = `day${date < 10 ? '0' : ''}${date}.ts`;
 

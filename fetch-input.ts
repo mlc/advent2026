@@ -1,5 +1,3 @@
-import '@js-joda/timezone';
-import { Month, ZonedDateTime, ZoneId } from '@js-joda/core';
 import { inputFilename } from './util.ts';
 
 const exists = (fn: string): Promise<boolean> =>
@@ -14,11 +12,12 @@ const exists = (fn: string): Promise<boolean> =>
     },
   );
 
-const now = ZonedDateTime.now(ZoneId.of('America/New_York'));
-const day = Deno.args.length === 1 ? parseInt(Deno.args[0]) : now.dayOfMonth();
-const year = now.year();
+const now = Temporal.Now.zonedDateTimeISO('America/New_York');
 
-if (now.month() !== Month.DECEMBER || day >= 13) {
+const day = Deno.args.length === 1 ? parseInt(Deno.args[0]) : now.day;
+const year = now.year;
+
+if (now.month !== 12 || day >= 13) {
   throw new Error("it's not the right season");
 }
 
@@ -36,7 +35,7 @@ const cookie = await Deno.readTextFile(
 const resp = await fetch(`https://adventofcode.com/${year}/day/${day}/input`, {
   headers: {
     Cookie: cookie,
-    'User-Agent': 'mlc-advent/0.1 github.com/mlc/advent2025 ' +
+    'User-Agent': 'mlc-advent/0.2 github.com/mlc/advent2026 ' +
       navigator.userAgent,
   },
 });

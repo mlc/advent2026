@@ -5,13 +5,8 @@
     "hook": "deno run --allow-read --allow-run --allow-write https://deno.land/x/deno_hooks@0.1.2/mod.ts"
   },
   "imports": {
-    "@js-joda/core": "npm:@js-joda/core@6.3.2",
-    "@js-joda/timezone": "npm:@js-joda/timezone@3.2.1",
-    "@js-joda/locale_en": "npm:@js-joda/locale_en@6.0.0",
     "@std/collections": "jsr:@std/collections@1.4.0",
     "@std/streams": "jsr:@std/streams@1.2.0",
-    "bcrypt": "https://unpkg.com/bcryptjs@3.0.3/index.js",
-    "crypto": "node:crypto",
     "graphology": "npm:graphology@0.26.0",
     "graphology-components": "npm:graphology-components@1.5.4",
     "graphology-dag": "npm:graphology-dag@^0.4.1",
