@@ -5,6 +5,7 @@
     "jsr:@std/collections@1.4.0": "1.4.0",
     "jsr:@std/streams@1.2.0": "1.2.0",
     "npm:graphology-components@1.5.4": "1.5.4_graphology-types@0.24.8",
+    "npm:graphology-dag@0.4.1": "0.4.1_graphology-types@0.24.8",
     "npm:graphology-dag@~0.4.1": "0.4.1_graphology-types@0.24.8",
     "npm:graphology-operators@^1.6.1": "1.6.1_graphology-types@0.24.8",
     "npm:graphology@0.26.0": "0.26.0_graphology-types@0.24.8",
