@@ -1,6 +1,4 @@
 import { addVectors, type Coord, readSplit, show } from './util.ts';
-import { DirectedGraph } from 'graphology';
-import { topologicalSort } from 'npm:graphology-dag@0.4.1';
 
 interface Node {
   label: string;
@@ -58,57 +56,22 @@ const parse = (x: string): AnyNode => {
 
 const input = (await readSplit(7, '\n', false)).map(parse);
 
-const resolved = new Map<string, AbsoluteNode>();
-const all = new Map<string, AnyNode>();
-const graph = new DirectedGraph();
-input.forEach((node) => {
-  all.set(node.label, node);
+const nodes = new Map<string, AnyNode>(input.map((x) => [x.label, x]));
+
+const resolve = (nodeName: string): Coord => {
+  const node = nodes.get(nodeName);
+  if (!node) {
+    throw new Error(`Node not found: ${nodeName}`);
+  }
   if ('position' in node) {
-    resolved.set(node.label, node);
-  } else if ('peer' in node) {
-    graph.mergeEdge(node.label, node.peer);
-  } else {
-    graph.mergeEdge(node.label, node.peerA);
-    graph.mergeEdge(node.label, node.peerB);
+    return node.position;
   }
-});
+  if ('d' in node) {
+    return addVectors(resolve(node.peer), node.d);
+  }
+  const a = resolve(node.peerA);
+  const b = resolve(node.peerB);
+  return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+};
 
-for (const node of topologicalSort(graph).toReversed()) {
-  const base = all.get(node);
-  if (!base) {
-    continue;
-  }
-  if (resolved.get(node)) {
-    continue;
-  }
-  if ('peer' in base) {
-    const resolvedPeer = resolved.get(base.peer);
-    if (!resolvedPeer) {
-      continue;
-    }
-    resolved.set(node, {
-      label: node,
-      position: addVectors(resolvedPeer.position, base.d) as Coord,
-    });
-  } else if ('peerA' in base) {
-    const resolvedPeerA = resolved.get(base.peerA);
-    if (!resolvedPeerA) {
-      continue;
-    }
-    const resolvedPeerB = resolved.get(base.peerB);
-    if (!resolvedPeerB) {
-      continue;
-    }
-    resolved.set(node, {
-      label: node,
-      position: [
-        (resolvedPeerA.position[0] + resolvedPeerB.position[0]) / 2,
-        (resolvedPeerA.position[1] + resolvedPeerB.position[1]) / 2,
-      ],
-    });
-  } else {
-    throw new Error('wtf');
-  }
-}
-
-await show(resolved.get('SHOVEL').position.join(','));
+await show(resolve('SHOVEL').join(','));

@@ -73,10 +73,20 @@ export const mapChars = (
   return arr.join('');
 };
 
-export const addVectors = (
+export function addVectors(
+  ...coords: readonly Coord[]
+): Coord;
+
+export function addVectors(
+  ...vectors: readonly number[][]
+): number[];
+
+export function addVectors(
   vector: readonly number[] = [],
   ...vectors: readonly number[][]
-): number[] => vector.map((x, i) => vectors.reduce((a, v) => a + v[i], x));
+): number[] {
+  return vector.map((x, i) => vectors.reduce((a, v) => a + v[i], x));
+}
 
 export const scaleCoord = (p: Coord, factor: number): Coord =>
   p.map((x) => x * factor) as Coord;
